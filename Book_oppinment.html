@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Service Selection</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65"
+      crossorigin="anonymous"
+    />
+
+    <style>
+      :root {
+        --muted: #707a90;
+        --border: #e7eaf0;
+        --border-strong: #1f1f1f;
+        --panel-bg: #ffffff;
+      }
+
+      body {
+        background: #ffffff;
+        color: #101828;
+      }
+
+      .page {
+        min-height: 100vh;
+      }
+
+      .left-panel {
+        background: var(--panel-bg);
+        border-right: 1px solid var(--border);
+        min-height: 100vh;
+      }
+
+      .left-icon {
+        width: 84px;
+        height: 84px;
+        border-radius: 14px;
+        background: #efefef;
+        display: grid;
+        place-items: center;
+      }
+      .left-icon svg {
+        width: 54px;
+        height: 54px;
+      }
+
+      .left-title {
+        font-weight: 700;
+        font-size: 2rem;
+        letter-spacing: 0.01em;
+      }
+      .left-subtitle {
+        color: var(--muted);
+        font-size: 1.1rem;
+        line-height: 1.5;
+        max-width: 22rem;
+      }
+
+      .questions {
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+      .questions strong {
+        color: #111;
+        font-weight: 700;
+      }
+
+      .right-panel {
+        background: #ffffff;
+      }
+      .right-header {
+        padding: 1.25rem 1.75rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .right-header h1 {
+        font-weight: 700;
+        font-size: 1.9rem;
+        margin: 0;
+        text-align: center;
+      }
+
+      .services {
+        padding: 1.75rem;
+      }
+
+      .service-item {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 0;
+        padding: 0.9rem 1rem;
+        display: grid;
+        grid-template-columns: 64px 1fr auto;
+        gap: 1rem;
+        align-items: center;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .service-item + .service-item {
+        margin-top: 1.15rem;
+      }
+
+      .service-item.selected {
+        border: 2px solid var(--border-strong);
+      }
+
+      .service-thumb {
+        width: 56px;
+        height: 56px;
+        border-radius: 0;
+        object-fit: cover;
+        border: 1px solid var(--border);
+      }
+
+      .service-name {
+        font-weight: 600;
+        font-size: 1.25rem;
+        line-height: 1.15;
+        margin: 0;
+      }
+
+      .service-price {
+        font-weight: 700;
+        font-size: 1.55rem;
+        margin: 0;
+        padding-left: 1.25rem;
+        border-left: 1px solid var(--border);
+        min-width: 120px;
+        text-align: right;
+      }
+
+      @media (max-width: 991.98px) {
+        .left-panel {
+          min-height: auto;
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+        }
+        .right-header h1 {
+          text-align: left;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="page">
+      <div class="container-fluid px-0">
+        <div class="row g-0">
+          <aside class="col-12 col-lg-5 left-panel">
+            <div class="d-flex flex-column justify-content-between h-100 p-4 p-lg-5 text-center">
+              <div>
+                <div class="d-flex justify-content-center mb-4">
+                  <div class="left-icon" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M20 12c8 0 10 6 20 6 6 0 8-2 8-2"
+                        stroke="#111"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M12 22c9 0 12 6 24 6 8 0 11-2 16-4"
+                        stroke="#111"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M12 34c10 0 13 6 28 6 9 0 12-2 16-4"
+                        stroke="#111"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M14 46c9 0 12 6 26 6 10 0 14-3 18-5"
+                        stroke="#111"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="left-title mb-2">Service Selection</div>
+                <div class="left-subtitle mx-auto">
+                  Please select a service for<br />
+                  which you want to schedule<br />
+                  an appointment
+                </div>
+              </div>
+
+              <div class="questions mt-5">
+                <div class="mb-2"><strong>Questions?</strong></div>
+                <div>
+                  Call (858) 939-3746 for<br />
+                  help
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <section class="col-12 col-lg-7 right-panel">
+            <header class="right-header">
+              <h1>Available Services</h1>
+            </header>
+
+            <div class="services">
+              <a class="service-item selected" href="#" aria-current="true">
+                <img
+                  class="service-thumb"
+                  src="https://websitedemos.net/wellness-coach-02/wp-content/uploads/sites/1514/2024/12/Personalized-nutrition-plans.jpg"
+                  alt="Personalized nutrition plans"
+                />
+                <p class="service-name mb-0">Personalized nutrition plans</p>
+                <p class="service-price mb-0">$500</p>
+              </a>
+
+              <a class="service-item" href="#">
+                <img
+                  class="service-thumb"
+                  src="https://websitedemos.net/wellness-coach-02/wp-content/uploads/sites/1514/2024/12/Weight-management-counseling.jpg"
+                  alt="Weight management counseling"
+                />
+                <p class="service-name mb-0">Weight management counseling</p>
+                <p class="service-price mb-0">$1,000</p>
+              </a>
+
+              <a class="service-item" href="#">
+                <img
+                  class="service-thumb"
+                  src="https://websitedemos.net/wellness-coach-02/wp-content/uploads/sites/1514/2024/12/Health-and-wellness-coaching.jpg"
+                  alt="Health and wellness coaching"
+                />
+                <p class="service-name mb-0">Health and wellness coaching</p>
+                <p class="service-price mb-0">$800</p>
+              </a>
+
+              <a class="service-item" href="#">
+                <img
+                  class="service-thumb"
+                  src="https://websitedemos.net/wellness-coach-02/wp-content/uploads/sites/1514/2024/12/Expand-your-spiritual-knowledge.jpg"
+                  alt="Expand your spiritual knowledge"
+                />
+                <p class="service-name mb-0">
+                  Expand your spiritual<br />
+                  knowledge
+                </p>
+                <p class="service-price mb-0">$1,500</p>
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
